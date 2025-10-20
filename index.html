@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>初一英语单词音标跟读练习</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eaeaea;
+        }
+        
+        h1 {
+            color: #3498db;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 16px;
+        }
+        
+        .word-card {
+            background: linear-gradient(135deg, #3498db, #8e44ad);
+            color: white;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s ease;
+        }
+        
+        .word-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .word {
+            font-size: 42px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+        }
+        
+        .phonetic {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #ecf0f1;
+        }
+        
+        .meaning {
+            font-size: 20px;
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 8px 15px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .play-btn {
+            background-color: #2ecc71;
+            color: white;
+        }
+        
+        .play-btn:hover {
+            background-color: #27ae60;
+            transform: scale(1.05);
+        }
+        
+        .record-btn {
+            background-color: #e74c3c;
+            color: white;
+        }
+        
+        .record-btn:hover {
+            background-color: #c0392b;
+            transform: scale(1.05);
+        }
+        
+        .playback-btn {
+            background-color: #f39c12;
+            color: white;
+        }
+        
+        .playback-btn:hover {
+            background-color: #d35400;
+            transform: scale(1.05);
+        }
+        
+        .next-btn {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .next-btn:hover {
+            background-color: #2980b9;
+            transform: scale(1.05);
+        }
+        
+        button:disabled {
+            background-color: #bdc3c7;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .recording-indicator {
+            display: none;
+            text-align: center;
+            margin-bottom: 20px;
+            color: #e74c3c;
+            font-weight: bold;
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 0.6; }
+            50% { opacity: 1; }
+            100% { opacity: 0.6; }
+        }
+        
+        .progress-container {
+            margin-top: 30px;
+            background-color: #ecf0f1;
+            border-radius: 10px;
+            height: 10px;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(to right, #3498db, #2ecc71);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .progress-text {
+            text-align: center;
+            margin-top: 10px;
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+        
+        .tips {
+            background-color: #fff9e6;
+            border-left: 4px solid #f39c12;
+            padding: 15px;
+            margin-top: 25px;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .tips h3 {
+            color: #f39c12;
+            margin-bottom: 8px;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .word {
+                font-size: 36px;
+            }
+            
+            .phonetic {
+                font-size: 18px;
+            }
+            
+            button {
+                padding: 10px 20px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>初一英语单词音标跟读练习</h1>
+            <p class="subtitle">听标准发音，练习跟读，提升英语发音准确性</p>
+        </header>
+        
+        <div class="word-card">
+            <div class="word" id="current-word">apple</div>
+            <div class="phonetic" id="current-phonetic">/ˈæpl/</div>
+            <div class="meaning" id="current-meaning">n. 苹果</div>
+        </div>
+        
+        <div class="recording-indicator" id="recording-indicator">
+            ● 正在录音...
+        </div>
+        
+        <div class="controls">
+            <button class="play-btn" id="play-btn">
+                <span>播放发音</span>
+            </button>
+            <button class="record-btn" id="record-btn">
+                <span>开始录音</span>
+            </button>
+            <button class="playback-btn" id="playback-btn" disabled>
+                <span>播放录音</span>
+            </button>
+            <button class="next-btn" id="next-btn">
+                <span>下一个单词</span>
+            </button>
+        </div>
+        
+        <div class="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        <div class="progress-text" id="progress-text">进度: 1/20</div>
+        
+        <div class="tips">
+            <h3>学习提示</h3>
+            <p>1. 先仔细听标准发音，注意重音位置和音节划分</p>
+            <p>2. 模仿发音并录音，然后回放对比自己的发音</p>
+            <p>3. 反复练习直到发音准确</p>
+            <p>4. 每天坚持练习10-15分钟，效果更佳</p>
+        </div>
+        
+        <footer>
+            <p>初一英语音标练习系统 © 2023</p>
+        </footer>
+    </div>
+
+    <script>
+        // 单词数据
+        const wordList = [
+            { word: "apple", phonetic: "/ˈæpl/", meaning: "n. 苹果" },
+            { word: "book", phonetic: "/bʊk/", meaning: "n. 书" },
+            { word: "cat", phonetic: "/kæt/", meaning: "n. 猫" },
+            { word: "dog", phonetic: "/dɒɡ/", meaning: "n. 狗" },
+            { word: "elephant", phonetic: "/ˈelɪfənt/", meaning: "n. 大象" },
+            { word: "friend", phonetic: "/frend/", meaning: "n. 朋友" },
+            { word: "garden", phonetic: "/ˈɡɑːdn/", meaning: "n. 花园" },
+            { word: "house", phonetic: "/haʊs/", meaning: "n. 房子" },
+            { word: "ice", phonetic: "/aɪs/", meaning: "n. 冰" },
+            { word: "juice", phonetic: "/dʒuːs/", meaning: "n. 果汁" },
+            { word: "kite", phonetic: "/kaɪt/", meaning: "n. 风筝" },
+            { word: "lemon", phonetic: "/ˈlemən/", meaning: "n. 柠檬" },
+            { word: "monkey", phonetic: "/ˈmʌŋki/", meaning: "n. 猴子" },
+            { word: "notebook", phonetic: "/ˈnəʊtbʊk/", meaning: "n. 笔记本" },
+            { word: "orange", phonetic: "/ˈɒrɪndʒ/", meaning: "n. 橙子" },
+            { word: "pencil", phonetic: "/ˈpensl/", meaning: "n. 铅笔" },
+            { word: "queen", phonetic: "/kwiːn/", meaning: "n. 女王" },
+            { word: "rabbit", phonetic: "/ˈræbɪt/", meaning: "n. 兔子" },
+            { word: "school", phonetic: "/skuːl/", meaning: "n. 学校" },
+            { word: "teacher", phonetic: "/ˈtiːtʃə(r)/", meaning: "n. 老师" }
+        ];
+        
+        // 当前单词索引
+        let currentIndex = 0;
+        let mediaRecorder;
+        let audioChunks = [];
+        let isRecording = false;
+        
+        // DOM元素
+        const currentWordElement = document.getElementById('current-word');
+        const currentPhoneticElement = document.getElementById('current-phonetic');
+        const currentMeaningElement = document.getElementById('current-meaning');
+        const playBtn = document.getElementById('play-btn');
+        const recordBtn = document.getElementById('record-btn');
+        const playbackBtn = document.getElementById('playback-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const recordingIndicator = document.getElementById('recording-indicator');
+        const progressBar = document.getElementById('progress-bar');
+        const progressText = document.getElementById('progress-text');
+        
+        // 初始化页面
+        function initializePage() {
+            updateWordDisplay();
+            updateProgress();
+            
+            // 设置按钮事件监听
+            playBtn.addEventListener('click', playWordAudio);
+            recordBtn.addEventListener('click', toggleRecording);
+            playbackBtn.addEventListener('click', playRecordedAudio);
+            nextBtn.addEventListener('click', nextWord);
+        }
+        
+        // 更新单词显示
+        function updateWordDisplay() {
+            const currentWord = wordList[currentIndex];
+            currentWordElement.textContent = currentWord.word;
+            currentPhoneticElement.textContent = currentWord.phonetic;
+            currentMeaningElement.textContent = currentWord.meaning;
+        }
+        
+        // 更新进度
+        function updateProgress() {
+            const progress = ((currentIndex + 1) / wordList.length) * 100;
+            progressBar.style.width = `${progress}%`;
+            progressText.textContent = `进度: ${currentIndex + 1}/${wordList.length}`;
+        }
+        
+        // 播放单词音频
+        function playWordAudio() {
+            // 在实际应用中，这里应该播放对应单词的音频文件
+            // 这里使用Web Speech API模拟发音
+            const utterance = new SpeechSynthesisUtterance(wordList[currentIndex].word);
+            utterance.lang = 'en-US';
+            utterance.rate = 0.8;
+            speechSynthesis.speak(utterance);
+        }
+        
+        // 切换录音状态
+        function toggleRecording() {
+            if (!isRecording) {
+                startRecording();
+            } else {
+                stopRecording();
+            }
+        }
+        
+        // 开始录音
+        function startRecording() {
+            if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+                navigator.mediaDevices.getUserMedia({ audio: true })
+                    .then(stream => {
+                        audioChunks = [];
+                        mediaRecorder = new MediaRecorder(stream);
+                        
+                        mediaRecorder.ondataavailable = event => {
+                            audioChunks.push(event.data);
+                        };
+                        
+                        mediaRecorder.onstop = () => {
+                            const audioBlob = new Blob(audioChunks, { type: 'audio/wav' });
+                            const audioUrl = URL.createObjectURL(audioBlob);
+                            playbackBtn.disabled = false;
+                            playbackBtn.dataset.audioUrl = audioUrl;
+                        };
+                        
+                        mediaRecorder.start();
+                        isRecording = true;
+                        recordBtn.innerHTML = '<span>停止录音</span>';
+                        recordingIndicator.style.display = 'block';
+                    })
+                    .catch(error => {
+                        console.error('无法访问麦克风:', error);
+                        alert('无法访问麦克风，请检查权限设置');
+                    });
+            } else {
+                alert('您的浏览器不支持录音功能');
+            }
+        }
+        
+        // 停止录音
+        function stopRecording() {
+            if (mediaRecorder && isRecording) {
+                mediaRecorder.stop();
+                isRecording = false;
+                recordBtn.innerHTML = '<span>开始录音</span>';
+                recordingIndicator.style.display = 'none';
+                
+                // 停止所有音频轨道
+                mediaRecorder.stream.getTracks().forEach(track => track.stop());
+            }
+        }
+        
+        // 播放录音
+        function playRecordedAudio() {
+            const audioUrl = playbackBtn.dataset.audioUrl;
+            if (audioUrl) {
+                const audio = new Audio(audioUrl);
+                audio.play();
+            }
+        }
+        
+        // 下一个单词
+        function nextWord() {
+            currentIndex = (currentIndex + 1) % wordList.length;
+            updateWordDisplay();
+            updateProgress();
+            playbackBtn.disabled = true;
+        }
+        
+        // 页面加载完成后初始化
+        window.addEventListener('load', initializePage);
+    </script>
+</body>
+</html>
