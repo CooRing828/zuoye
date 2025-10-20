@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>初一单词音标跟读练习</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(90deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .instructions {
+            background-color: #e8f4fc;
+            padding: 15px 25px;
+            border-bottom: 1px solid #d0e8ff;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        
+        .instructions ul {
+            padding-left: 20px;
+            margin-top: 5px;
+        }
+        
+        .main-content {
+            padding: 25px;
+        }
+        
+        .word-card {
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 25px;
+            border: 1px solid #e1e8ed;
+        }
+        
+        .word {
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .phonetic {
+            font-size: 1.8rem;
+            color: #e74c3c;
+            margin-bottom: 15px;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        .meaning {
+            font-size: 1.3rem;
+            color: #3498db;
+            margin-bottom: 20px;
+        }
+        
+        .example {
+            font-size: 1.1rem;
+            color: #7f8c8d;
+            font-style: italic;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+        
+        .audio-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            background: linear-gradient(90deg, #3498db 0%, #2c80b9 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(50, 50, 93, 0.11), 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 14px rgba(50, 50, 93, 0.1), 0 3px 6px rgba(0, 0, 0, 0.08);
+        }
+        
+        button:active {
+            transform: translateY(1px);
+        }
+        
+        button i {
+            font-size: 1.2rem;
+        }
+        
+        .record-btn {
+            background: linear-gradient(90deg, #e74c3c 0%, #c0392b 100%);
+        }
+        
+        .play-btn {
+            background: linear-gradient(90deg, #2ecc71 0%, #27ae60 100%);
+        }
+        
+        .recording-indicator {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 15px;
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        
+        .pulse {
+            width: 12px;
+            height: 12px;
+            background-color: #e74c3c;
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.7);
+            }
+            
+            70% {
+                transform: scale(1);
+                box-shadow: 0 0 0 10px rgba(231, 76, 60, 0);
+            }
+            
+            100% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(231, 76, 60, 0);
+            }
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        
+        .progress {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 1rem;
+            color: #7f8c8d;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background-color: #ecf0f1;
+            border-radius: 4px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3498db 0%, #2ecc71 100%);
+            width: 20%;
+            transition: width 0.5s ease;
+        }
+        
+        .deployment-info {
+            background-color: #fff8e1;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #ffc107;
+        }
+        
+        .deployment-info h3 {
+            color: #ff9800;
+            margin-bottom: 10px;
+        }
+        
+        .deployment-info ol {
+            padding-left: 20px;
+        }
+        
+        .deployment-info li {
+            margin-bottom: 8px;
+        }
+        
+        .deployment-info a {
+            color: #2196f3;
+            text-decoration: none;
+        }
+        
+        .deployment-info a:hover {
+            text-decoration: underline;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            border-top: 1px solid #ecf0f1;
+        }
+        
+        @media (max-width: 600px) {
+            .word {
+                font-size: 2.8rem;
+            }
+            
+            .phonetic {
+                font-size: 1.5rem;
+            }
+            
+            .audio-controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            button {
+                width: 80%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>初一单词音标跟读练习</h1>
+            <p class="subtitle">通过跟读练习，提升英语发音准确性</p>
+        </header>
+        
+        <div class="instructions">
+            <p><strong>使用说明：</strong></p>
+            <ul>
+                <li>点击"播放示范"按钮听取标准发音</li>
+                <li>点击"开始录音"按钮录制你的跟读</li>
+                <li>点击"播放录音"按钮回放你的发音进行对比</li>
+                <li>使用"上一个"和"下一个"按钮切换单词</li>
+            </ul>
+        </div>
+        
+        <div class="main-content">
+            <div class="word-card">
+                <div class="word">interesting</div>
+                <div class="phonetic">/ˈɪn.trəs.tɪŋ/</div>
+                <div class="meaning">adj. 有趣的，令人感兴趣的</div>
+                <div class="example">例句: The movie is very interesting. I like it very much.</div>
+                
+                <div class="audio-controls">
+                    <button class="play-btn" id="playDemo">
+                        <i>▶</i> 播放示范
+                    </button>
+                    <button class="record-btn" id="recordBtn">
+                        <i>●</i> 开始录音
+                    </button>
+                    <button class="play-btn" id="playRecording" disabled>
+                        <i>▶</i> 播放录音
+                    </button>
+                </div>
+                
+                <div class="recording-indicator" id="recordingIndicator">
+                    <div class="pulse"></div>
+                    <span>录音中...</span>
+                </div>
+            </div>
+            
+            <div class="navigation">
+                <button id="prevBtn">
+                    <i>←</i> 上一个
+                </button>
+                <button id="nextBtn">
+                    下一个 <i>→</i>
+                </button>
+            </div>
+            
+            <div class="progress">
+                <div>学习进度</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div id="progressText">1/5</div>
+            </div>
+            
+            <div class="deployment-info">
+                <h3>如何部署此网页并获取链接</h3>
+                <ol>
+                    <li>将本页代码保存为HTML文件</li>
+                    <li>访问 <a href="https://app.netlify.com/drop" target="_blank">Netlify Drop</a></li>
+                    <li>将HTML文件拖拽到上传区域</li>
+                    <li>立即获得可分享的在线链接</li>
+                </ol>
+                <p>或者使用其他平台：<a href="https://pages.github.com/" target="_blank">GitHub Pages</a>、<a href="https://vercel.com/" target="_blank">Vercel</a>、<a href="https://codepen.io/" target="_blank">CodePen</a>等</p>
+            </div>
+        </div>
+        
+        <footer>
+            <p>初一英语音标训练系统 &copy; 2023</p>
+        </footer>
+    </div>
+
+    <script>
+        // 单词数据
+        const words = [
+            {
+                word: "interesting",
+                phonetic: "/ˈɪn.trəs.tɪŋ/",
+                meaning: "adj. 有趣的，令人感兴趣的",
+                example: "例句: The movie is very interesting. I like it very much."
+            },
+            {
+                word: "favorite",
+                phonetic: "/ˈfeɪ.vər.ɪt/",
+                meaning: "adj. 最喜欢的",
+                example: "例句: What's your favorite color?"
+            },
+            {
+                word: "Wednesday",
+                phonetic: "/ˈwenz.deɪ/",
+                meaning: "n. 星期三",
+                example: "例句: We have English class on Wednesday."
+            },
+            {
+                word: "because",
+                phonetic: "/bɪˈkɒz/",
+                meaning: "conj. 因为",
+                example: "例句: I like English because it's interesting."
+            },
+            {
+                word: "question",
+                phonetic: "/ˈkwes.tʃən/",
+                meaning: "n. 问题",
+                example: "例句: Do you have any questions?"
+            }
+        ];
+        
+        // 当前单词索引
+        let currentIndex = 0;
+        let mediaRecorder;
+        let audioChunks = [];
+        let isRecording = false;
+        
+        // DOM元素
+        const wordElement = document.querySelector('.word');
+        const phoneticElement = document.querySelector('.phonetic');
+        const meaningElement = document.querySelector('.meaning');
+        const exampleElement = document.querySelector('.example');
+        const playDemoBtn = document.getElementById('playDemo');
+        const recordBtn = document.getElementById('recordBtn');
+        const playRecordingBtn = document.getElementById('playRecording');
+        const recordingIndicator = document.getElementById('recordingIndicator');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const progressFill = document.getElementById('progressFill');
+        const progressText = document.getElementById('progressText');
+        
+        // 更新显示的单词
+        function updateWord() {
+            const currentWord = words[currentIndex];
+            wordElement.textContent = currentWord.word;
+            phoneticElement.textContent = currentWord.phonetic;
+            meaningElement.textContent = currentWord.meaning;
+            exampleElement.textContent = currentWord.example;
+            
+            // 更新进度
+            const progress = ((currentIndex + 1) / words.length) * 100;
+            progressFill.style.width = `${progress}%`;
+            progressText.textContent = `${currentIndex + 1}/${words.length}`;
+            
+            // 更新按钮状态
+            prevBtn.disabled = currentIndex === 0;
+            nextBtn.disabled = currentIndex === words.length - 1;
+            
+            // 重置录音按钮
+            resetRecording();
+        }
+        
+        // 重置录音状态
+        function resetRecording() {
+            isRecording = false;
+            recordBtn.innerHTML = '<i>●</i> 开始录音';
+            recordBtn.classList.remove('record-btn');
+            recordBtn.classList.add('record-btn');
+            recordingIndicator.style.display = 'none';
+            playRecordingBtn.disabled = true;
+            audioChunks = [];
+        }
+        
+        // 初始化录音功能
+        async function initRecorder() {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                mediaRecorder = new MediaRecorder(stream);
+                
+                mediaRecorder.ondataavailable = event => {
+                    audioChunks.push(event.data);
+                };
+                
+                mediaRecorder.onstop = () => {
+                    const audioBlob = new Blob(audioChunks, { type: 'audio/wav' });
+                    const audioUrl = URL.createObjectURL(audioBlob);
+                    
+                    // 启用播放录音按钮
+                    playRecordingBtn.onclick = () => {
+                        const audio = new Audio(audioUrl);
+                        audio.play();
+                    };
+                    playRecordingBtn.disabled = false;
+                };
+            } catch (err) {
+                console.error('无法访问麦克风:', err);
+                alert('无法访问麦克风，请检查权限设置。');
+            }
+        }
+        
+        // 播放示范发音
+        playDemoBtn.addEventListener('click', function() {
+            // 使用文本转语音播放标准发音
+            const utterance = new SpeechSynthesisUtterance(words[currentIndex].word);
+            utterance.lang = 'en-US';
+            utterance.rate = 0.8;
+            speechSynthesis.speak(utterance);
+            
+            // 添加视觉反馈
+            this.style.background = 'linear-gradient(90deg, #2ecc71 0%, #27ae60 100%)';
+            setTimeout(() => {
+                this.style.background = 'linear-gradient(90deg, #3498db 0%, #2c80b9 100%)';
+            }, 500);
+        });
+        
+        // 录音按钮点击事件
+        recordBtn.addEventListener('click', function() {
+            if (!mediaRecorder) {
+                alert('录音功能未初始化，请稍后再试。');
+                return;
+            }
+            
+            if (!isRecording) {
+                // 开始录音
+                audioChunks = [];
+                mediaRecorder.start();
+                isRecording = true;
+                this.innerHTML = '<i>■</i> 停止录音';
+                recordingIndicator.style.display = 'flex';
+            } else {
+                // 停止录音
+                mediaRecorder.stop();
+                isRecording = false;
+                this.innerHTML = '<i>●</i> 开始录音';
+                recordingIndicator.style.display = 'none';
+            }
+        });
+        
+        // 上一个单词
+        prevBtn.addEventListener('click', function() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                updateWord();
+            }
+        });
+        
+        // 下一个单词
+        nextBtn.addEventListener('click', function() {
+            if (currentIndex < words.length - 1) {
+                currentIndex++;
+                updateWord();
+            }
+        });
+        
+        // 初始化
+        updateWord();
+        initRecorder();
+    </script>
+</body>
+</html>
